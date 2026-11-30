@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convite · Nossa Caixinha</title>
+  <meta name="description" content="Você foi convidado para dividir as despesas de uma caixinha no Nossa Caixinha.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css?v=3">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./"><img src="icone.svg" alt="" width="36" height="36"> Nossa Caixinha</a>
+  <nav>
+    <a href="./#recursos">Recursos</a>
+    <a href="privacidade.html">Privacidade</a>
+  </nav>
+</header>
+<main class="texto convite">
+  <!-- Com o código no link (?c=K7M2QX9P): o botão abre o app já em "Entrar com código". -->
+  <div id="com-codigo" hidden>
+    <h1>Convite para o Nossa Caixinha</h1>
+    <p>Você foi convidado para dividir as despesas de uma caixinha. O código do convite é:</p>
+    <p class="convite-codigo" id="codigo"></p>
+    <a class="convite-botao" id="abrir" href="nossacaixinha://caixinhas">Abrir no app</a>
+
+    <h2>Ainda não tem o app?</h2>
+    <p>O Nossa Caixinha está em teste: peça o link de instalação a quem convidou você. Depois de instalar, volte
+      aqui e toque em <strong>Abrir no app</strong>, ou abra o app, vá em <strong>Caixinhas</strong> ›
+      <strong>Entrar com código</strong> e digite o código acima.</p>
+    <p class="meta">O código vale 7 dias.</p>
+  </div>
+
+  <div id="sem-codigo" hidden>
+    <h1>Convite incompleto</h1>
+    <p>Este link de convite está incompleto. Peça outro a quem convidou você.</p>
+  </div>
+</main>
+
+<footer class="rodape">
+  <a class="marca" href="./"><img src="icone.svg" alt="" width="28" height="28"> Nossa Caixinha</a>
+  <nav>
+    <a href="privacidade.html">Política de privacidade</a>
+    <a href="excluir-conta.html">Excluir sua conta</a>
+    <a href="mailto:contato@nossacaixinha.com.br">contato@nossacaixinha.com.br</a>
+  </nav>
+</footer>
+
+<script>
+  // O código vem no link (?c=K7M2QX9P). Só 8 letras e números: nada mais vai para a página ou para o app.
+  // A página não abre o app sozinha: no iPhone sem o app, o Safari mostraria um erro.
+  var code = (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9a-z]/gi, '').toUpperCase();
+  if (code.length === 8) {
+    document.getElementById('codigo').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    document.getElementById('abrir').href = 'nossacaixinha://caixinhas?convite=' + code;
+    document.getElementById('com-codigo').hidden = false;
+  } else {
+    document.getElementById('sem-codigo').hidden = false;
+  }
+</script>
+</body>
+</html>
