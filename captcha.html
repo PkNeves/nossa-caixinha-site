@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Verificação · Nossa Caixinha</title>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { display: flex; justify-content: center; }
+  </style>
+  <script>
+    // O app (CaptchaHost) abre esta página num WebView, com a chave pública do Turnstile em ?k=.
+    // Ela só devolve ao app o token, o aviso de que o Turnstile pede um toque ou o erro.
+    function tell(message) {
+      if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(message));
+    }
+
+    function start() {
+      var siteKey = new URLSearchParams(location.search).get('k');
+      if (!siteKey) return tell({ type: 'error', reason: 'sem_chave' });
+      turnstile.render('#captcha', {
+        sitekey: siteKey,
+        language: 'pt-br',
+        theme: 'light',
+        // Quase sempre passa sem aparecer; o quadro só surge quando pede um toque.
+        appearance: 'interaction-only',
+        callback: function (token) { tell({ type: 'token', token: token }); },
+        'before-interactive-callback': function () { tell({ type: 'interactive' }); },
+        'error-callback': function (code) { tell({ type: 'error', reason: String(code) }); },
+        'timeout-callback': function () { tell({ type: 'error', reason: 'tempo' }); }
+      });
+    }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=start" async defer></script>
+</head>
+<body>
+  <div id="captcha"></div>
+</body>
+</html>
