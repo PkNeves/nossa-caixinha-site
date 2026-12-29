@@ -17,7 +17,7 @@
 </header>
 <main class="texto">
   <h1>Política de privacidade do Nossa Caixinha</h1>
-  <p class="meta">Atualizada em 24/11/2026.</p>
+  <p class="meta">Atualizada em 29/12/2026.</p>
 
   <p>O Nossa Caixinha organiza despesas: lê cupons fiscais pelo QR Code, guarda o que você lança à mão e divide
     contas entre pessoas. Esta página explica que dados o app usa, onde eles ficam e quem os vê.</p>
@@ -38,6 +38,9 @@
   <h3>1. Sua conta e suas caixinhas, para backup e para dividir com outras pessoas</h3>
   <ul>
     <li>Você não precisa criar cadastro: o celular recebe uma conta anônima, sem nome nem telefone.</li>
+    <li>Para barrar contas criadas por robôs, ao criar a conta e ao pedir o código de entrada por e-mail o app
+      faz uma verificação do Turnstile, da Cloudflare. Ela usa dados técnicos do celular e da conexão, como o
+      endereço IP, e quase sempre passa sem você ver.</li>
     <li>Se quiser, você liga um e-mail à conta, para recuperar suas caixinhas em um celular novo. O e-mail serve só
       para entrar (com um código enviado a ele pelo Brevo, serviço de envio de e-mails) e não aparece para as
       outras pessoas.</li>
@@ -52,7 +55,8 @@
   <h3>2. As notas fiscais, para um banco de preços</h3>
   <p>As notas que você lê vão também para um banco único do Nossa Caixinha. Ele serve para estudos de preço e de
     consumo, como saber onde cada produto sai mais barato, qual mercado fecha uma cesta de compras por menos e como
-    varia o consumo por marca.</p>
+    varia o consumo por marca. Ele também mostra, a quem envia as notas, os preços que outras pessoas pagaram (veja
+    "O que outras pessoas veem", abaixo).</p>
   <p>O que vai, de cada nota:</p>
   <ul>
     <li>o estabelecimento (CNPJ, nome e endereço), a data e a hora, os itens com quantidade e preço, os descontos,
@@ -73,6 +77,32 @@
       Ajustes → "Enviar notas ao banco de preços".</li>
     <li>Uma nota já enviada fica no banco mesmo que você apague a despesa no app. Como ela não tem ligação com você,
       não há como achá-la depois para apagar.</li>
+  </ul>
+  <p>O que outras pessoas veem ("Apoio da comunidade"):</p>
+  <ul>
+    <li>Quem envia as notas pode ver, em Histórico de preços, as compras de outras pessoas nas cidades onde também
+      compra: o produto, a quantidade, o preço, a loja, a cidade e o dia, sem a hora.</li>
+    <li>Ninguém vê a chave da nota, o código de perfil nem a forma de pagamento. Cada produto chega sozinho, sem
+      dizer de que nota veio nem quem comprou.</li>
+    <li>Para abrir essa consulta, o app avisa à nuvem que a sua conta envia as notas. Fica guardado só esse "sim",
+      sem ligação com as notas, e ele sai quando você desliga o envio ou exclui a conta. As cidades e os produtos
+      que o app pede não são guardados.</li>
+  </ul>
+
+  <h2>Notificações</h2>
+  <p>O app só manda notificações se você permitir, no pedido que o celular mostra. Você pode desligá-las quando
+    quiser, nos ajustes do celular.</p>
+  <ul>
+    <li><strong>Vencimento das despesas não pagas:</strong> o próprio celular agenda o aviso para perto do
+      vencimento. Nada vai para a nuvem.</li>
+    <li><strong>Mudanças nas caixinhas compartilhadas:</strong> quando alguém lança, edita, exclui ou acerta uma
+      despesa, as outras pessoas da caixinha recebem um aviso, como "Ana lançou Mercado · R$ 120,00".</li>
+    <li>Para entregar esses avisos, a nuvem guarda, ligado à sua conta, o endereço de notificação do seu celular: um
+      código que o sistema do celular cria para que o app receba avisos. Ficam guardados os 10 celulares mais
+      recentes de cada conta, e o endereço é apagado quando você exclui a conta.</li>
+    <li>O aviso, com o nome da caixinha, o nome da pessoa, a descrição e o valor, é entregue pelo serviço de
+      notificações da Expo e pelo da Apple ou do Google, conforme o celular. Esses serviços ficam fora do Brasil e
+      recebem só o aviso e o endereço do celular.</li>
   </ul>
 
   <h2>O que o app não faz</h2>
